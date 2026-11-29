@@ -66,6 +66,20 @@ namespace AimDuel.Player
                 cameraPivot.localRotation = Quaternion.Euler(pitch, 0f, 0f);
         }
 
+        /// <summary>
+        /// Snap the view to a direction (used when respawning). Without this, the stored
+        /// yaw would overwrite the spawn rotation on the next frame.
+        /// </summary>
+        public void SetView(float newYaw, float newPitch = 0f)
+        {
+            yaw = newYaw;
+            pitch = Mathf.Clamp(newPitch, -maxPitch, maxPitch);
+
+            transform.rotation = Quaternion.Euler(0f, yaw, 0f);
+            if (cameraPivot != null)
+                cameraPivot.localRotation = Quaternion.Euler(pitch, 0f, 0f);
+        }
+
         /// <summary>cm needed for a full 360 turn, for showing in the settings menu.</summary>
         public float Cm360(float dpi)
         {
